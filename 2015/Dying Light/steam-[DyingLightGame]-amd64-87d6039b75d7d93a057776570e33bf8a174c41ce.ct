@@ -1,0 +1,521 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="52">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"#1 无限生命值"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+BA4A65,8B 87 5C 12 00 00)
+label(returnhere)
+alloc(newmem,64,gamedll_x64_rwdi.dll)
+label(cheat1_code)
+
+newmem:
+  nop 4
+cheat1_code:
+  mov eax,(float)500
+  mov [rdi+125C],eax
+  jmp returnhere
+
+gamedll_x64_rwdi.dll+BA4A65:
+  jmp cheat1_code
+  nop
+returnhere:
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+BA4A65:
+  DB 8B 87 5C 12 00 00
+
+dealloc(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>13</ID>
+          <Description>"生命值"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>125C</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6</ID>
+      <Description>"#2 无限武器耐久"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+58D185,F3 41 0F 10 45 44)
+label(returnhere)
+alloc(newmem,64,gamedll_x64_rwdi.dll)
+label(cheat2_code)
+
+newmem:
+  nop 4
+cheat2_code:
+  mov dword ptr [r13+44],(float)512
+  movss xmm0,[r13+44]
+  jmp returnhere
+
+gamedll_x64_rwdi.dll+58D185:
+  jmp cheat2_code
+  nop
+returnhere:
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+58D185:
+  DB F3 41 0F 10 45 44
+
+dealloc(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>4</ID>
+          <Description>"当前武器耐久"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>44</Offset>
+            <Offset>1638</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>11</ID>
+      <Description>"#3 无限体力值"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+CF053B,F3 0F 10 43 10)
+label(returnhere)
+alloc(newmem,64,gamedll_x64_rwdi.dll)
+label(cheat3_data)
+label(cheat3_code)
+
+newmem:
+  nop 4
+cheat3_data:
+  DB 00 00 40 40
+cheat3_code:
+  movss xmm0,[cheat3_data]
+  movss [rbx+10],xmm0
+  movss [rbx+14],xmm0
+  jmp returnhere
+
+gamedll_x64_rwdi.dll+CF053B:
+  jmp cheat3_code
+returnhere:
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+CF053B:
+  DB F3 0F 10 43 10
+
+dealloc(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>10</ID>
+          <Description>"体力值"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>10</Offset>
+            <Offset>1340</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>19</ID>
+      <Description>"#4 无限备弹"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+BD02CD,48 03 C0 8B 5C C2 04)
+label(returnhere)
+alloc(newmem,64,gamedll_x64_rwdi.dll)
+label(cheat4_code)
+
+newmem:
+  nop 4
+cheat4_code:
+  add rax,rax
+  mov ebx,(int)199
+  mov [rdx+rax*8+04],ebx
+  jmp returnhere
+
+gamedll_x64_rwdi.dll+BD02CD:
+  jmp cheat4_code
+  nop 2
+returnhere:
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+BD02CD:
+  DB 48 03 C0 8B 5C C2 04
+
+dealloc(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>17</ID>
+          <Description>"备弹[+04]"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>04</Offset>
+            <Offset>40</Offset>
+            <Offset>48</Offset>
+            <Offset>938</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>20</ID>
+          <Description>"备弹[+14]"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>14</Offset>
+            <Offset>40</Offset>
+            <Offset>48</Offset>
+            <Offset>938</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>23</ID>
+          <Description>"备弹[+24]"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>24</Offset>
+            <Offset>40</Offset>
+            <Offset>48</Offset>
+            <Offset>938</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>24</ID>
+          <Description>"备弹[+34]"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>34</Offset>
+            <Offset>40</Offset>
+            <Offset>48</Offset>
+            <Offset>938</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>22</ID>
+      <Description>"#5 无限子弹"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+DAA267,83 78 40 00 74 12)
+label(returnhere)
+alloc(newmem,64,gamedll_x64_rwdi.dll)
+label(cheat5_code)
+
+newmem:
+  nop 4
+cheat5_code:
+  mov dword ptr [rax+40],2E
+  cmp dword ptr [rax+40],00
+  je gamedll_x64_rwdi.dll+DAA27F
+  jmp returnhere
+
+gamedll_x64_rwdi.dll+DAA267:
+  jmp cheat5_code
+  nop
+returnhere:
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+DAA267:
+  DB 83 78 40 00 74 12
+
+dealloc(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>21</ID>
+          <Description>"当前武器子弹"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>40</Offset>
+            <Offset>1638</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>28</ID>
+      <Description>"#6 武器精准度"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+DA2C90,44 0F 2F 87 E0 00 00 00)
+label(returnhere)
+alloc(newmem,64,gamedll_x64_rwdi.dll)
+label(cheat6_code)
+
+newmem:
+  nop 4
+cheat6_code:
+//  mov dword ptr [rdi+94],00
+//  mov dword ptr [rdi+98],00
+  mov qword ptr [rdi+94],rsi
+  comiss xmm8,[rdi+E0]
+  jmp returnhere
+
+gamedll_x64_rwdi.dll+DA2C90:
+  jmp cheat6_code
+  nop 3
+returnhere:
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+DA2C90:
+  DB 44 0F 2F 87 E0 00 00 00
+
+dealloc(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>27</ID>
+          <Description>"当前精准度[index:0F]"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>94</Offset>
+            <Offset>0F*8</Offset>
+            <Offset>B0</Offset>
+            <Offset>B98</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>43</ID>
+      <Description>"#7 开锁器耐久不减"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+781765,F3 0F 10 B0 28 01 00 00)
+label(returnhere)
+alloc(newmem,64,gamedll_x64_rwdi.dll)
+label(cheat7_code)
+
+newmem:
+  nop 4
+cheat7_code:
+// [gamedll_x64_rwdi.dll+783110] =&gt; 0x3F800000
+  movss xmm6,[gamedll_x64_rwdi.dll+783110]
+  movss [rax+128],xmm6
+  jmp returnhere
+
+gamedll_x64_rwdi.dll+781765:
+  jmp cheat7_code
+  nop 3
+returnhere:
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+781765:
+  DB F3 0F 10 B0 28 01 00 00
+
+dealloc(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>42</ID>
+          <Description>"开锁器耐久"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1BB0A68</Address>
+          <Offsets>
+            <Offset>128</Offset>
+            <Offset>28</Offset>
+            <Offset>1208</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>44</ID>
+      <Description>"#8 开锁强制成功"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+assert(gamedll_x64_rwdi.dll+7817AE,F3 0F 5F D3)
+
+gamedll_x64_rwdi.dll+7817AE:
+  DB 0F 57 D2
+  DB 90
+
+
+[DISABLE]
+gamedll_x64_rwdi.dll+7817AE:
+  DB F3 0F 5F D3
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>15</ID>
+      <Description>"==== 其它 ===="</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>14</ID>
+          <Description>"金钱"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>40</Offset>
+            <Offset>40</Offset>
+            <Offset>938</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>39</ID>
+          <Description>"地狱钱币"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>gamedll_x64_rwdi.dll+1C3AA20</Address>
+          <Offsets>
+            <Offset>40</Offset>
+            <Offset>88</Offset>
+            <Offset>938</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>38</ID>
+          <Description>"红色计时器"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>Float</VariableType>
+          <Address>engine_x64_rwdi.dll+A3F3C0</Address>
+          <Offsets>
+            <Offset>-28</Offset>
+            <Offset>0</Offset>
+            <Offset>218</Offset>
+            <Offset>A30</Offset>
+            <Offset>20</Offset>
+            <Offset>0</Offset>
+            <Offset>E0</Offset>
+          </Offsets>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <CheatCodes>
+    <CodeEntry>
+      <Description>散布</Description>
+      <AddressString>gamedll_x64_rwdi.dll+DA1B20</AddressString>
+      <Before>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>49</Byte>
+        <Byte>8B</Byte>
+        <Byte>CF</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>41</Byte>
+        <Byte>0F</Byte>
+        <Byte>11</Byte>
+        <Byte>87</Byte>
+        <Byte>94</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </Actual>
+      <After>
+        <Byte>E8</Byte>
+        <Byte>22</Byte>
+        <Byte>32</Byte>
+        <Byte>00</Byte>
+        <Byte>00</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>任务计时器？</Description>
+      <AddressString>gamedll_x64_rwdi.dll+E2E430</AddressString>
+      <Before>
+        <Byte>3B</Byte>
+        <Byte>48</Byte>
+        <Byte>D0</Byte>
+        <Byte>7C</Byte>
+        <Byte>07</Byte>
+      </Before>
+      <Actual>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+        <Byte>40</Byte>
+        <Byte>D8</Byte>
+      </Actual>
+      <After>
+        <Byte>EB</Byte>
+        <Byte>08</Byte>
+        <Byte>F3</Byte>
+        <Byte>0F</Byte>
+        <Byte>10</Byte>
+      </After>
+    </CodeEntry>
+    <CodeEntry>
+      <Description>赈灾物资？</Description>
+      <AddressString>gamedll_x64_rwdi.dll+BCAD68</AddressString>
+      <Before>
+        <Byte>20</Byte>
+        <Byte>84</Byte>
+        <Byte>C0</Byte>
+        <Byte>74</Byte>
+        <Byte>09</Byte>
+      </Before>
+      <Actual>
+        <Byte>48</Byte>
+        <Byte>8B</Byte>
+        <Byte>04</Byte>
+        <Byte>17</Byte>
+        <Byte>8B</Byte>
+        <Byte>48</Byte>
+        <Byte>40</Byte>
+      </Actual>
+      <After>
+        <Byte>EB</Byte>
+        <Byte>05</Byte>
+        <Byte>B9</Byte>
+        <Byte>01</Byte>
+        <Byte>00</Byte>
+      </After>
+    </CodeEntry>
+  </CheatCodes>
+  <UserdefinedSymbols/>
+</CheatTable>
