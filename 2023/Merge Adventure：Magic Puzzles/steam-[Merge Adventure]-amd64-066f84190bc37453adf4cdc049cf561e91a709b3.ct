@@ -8,16 +8,16 @@
       <AssemblerScript>{$STRICT}
 [ENABLE]
 //AOB：48 89 74 24 10 57 48 83 EC 20 80 3D ?? ?? ?? ?? 00 8B F2 48 8B F9 75 ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? C6 05 ?? ?? ?? ?? 01 33 D2 48 8B CF E8 ?? ?? ?? ?? 84 C0 74 ?? 48 89 5C 24 30
-assert(GameAssembly.dll+31E000,48 89 74 24 10)
+assert(GameAssembly.dll+31FF50,48 89 74 24 10)
 //AOB：48 89 5C 24 08 48 89 74 24 18 48 89 7C 24 20 89 54 24 10 55 48 8B EC 48 83 EC 20
-assert(GameAssembly.dll+31BCF0,48 89 5C 24 08)
+assert(GameAssembly.dll+31DC40,48 89 5C 24 08)
 
-GameAssembly.dll+31E000:
-  jmp GameAssembly.dll+31BCF0
+GameAssembly.dll+31FF50:
+  jmp GameAssembly.dll+31DC40
 
 
 [DISABLE]
-GameAssembly.dll+31E000:
+GameAssembly.dll+31FF50:
   DB 48 89 74 24 10
 </AssemblerScript>
     </CheatEntry>
@@ -28,14 +28,14 @@ GameAssembly.dll+31E000:
       <AssemblerScript>{$STRICT}
 [ENABLE]
 //AOB：FF 8F A0 00 00 00 33 C9 E8 ?? ?? ?? ?? 48 85 C0 0F 84 ?? ?? ?? ?? 48 8B 80 10 01 00 00
-assert(GameAssembly.dll+5AC2FB,FF 8F A0 00 00 00)
+assert(GameAssembly.dll+55C80B,FF 8F A0 00 00 00)
 
-GameAssembly.dll+5AC2FB:
+GameAssembly.dll+55C80B:
   nop 6
 
 
 [DISABLE]
-GameAssembly.dll+5AC2FB:
+GameAssembly.dll+55C80B:
   DB FF 8F A0 00 00 00
 </AssemblerScript>
     </CheatEntry>
@@ -50,10 +50,10 @@ GameAssembly.dll+5AC2FB:
           <Description>"能量"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
             <Offset>10</Offset>
-            <Offset>40</Offset>
+            <Offset>30</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -62,10 +62,10 @@ GameAssembly.dll+5AC2FB:
           <Description>"能量上限"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
             <Offset>14</Offset>
-            <Offset>40</Offset>
+            <Offset>30</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -74,9 +74,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"金钱"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>64</Offset>
+            <Offset>54</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -85,9 +85,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"金钱上限"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>70</Offset>
+            <Offset>60</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -96,9 +96,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"矿物"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>68</Offset>
+            <Offset>58</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -107,9 +107,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"矿物上限"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>74</Offset>
+            <Offset>64</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -118,9 +118,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"宝石"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>6C</Offset>
+            <Offset>5C</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -129,9 +129,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"宝石上限"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>4 Bytes</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>78</Offset>
+            <Offset>68</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -140,9 +140,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"蛋折扣（值 5.0 意为 -5.0%）"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>Float</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>7C</Offset>
+            <Offset>6C</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -151,9 +151,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"宝藏折扣（同上）"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>Float</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>80</Offset>
+            <Offset>70</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -162,9 +162,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"建筑折扣（同上）"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>Float</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>84</Offset>
+            <Offset>74</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
@@ -173,9 +173,9 @@ GameAssembly.dll+5AC2FB:
           <Description>"杂项折扣（同上）"</Description>
           <ShowAsSigned>0</ShowAsSigned>
           <VariableType>Float</VariableType>
-          <Address>GameAssembly.dll+2B37048</Address>
+          <Address>GameAssembly.dll+2B49818</Address>
           <Offsets>
-            <Offset>88</Offset>
+            <Offset>78</Offset>
             <Offset>B8</Offset>
           </Offsets>
         </CheatEntry>
