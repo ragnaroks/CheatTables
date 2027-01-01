@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable UsesMono="1" CheatEngineTableVersion="52">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"#1 获取 PlayerDataManager 实例"</Description>
+      <Options moHideChildren="1" moDeactivateChildrenAsWell="1"/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+usemono()
+findmonomethod(cheat1_entry,Assembly-CSharp:PlayerDataManager:getInstance)
+assert(cheat1_entry+03,83 EC 08)
+assert(cheat1_entry+06,8B 05)
+assert(cheat1_entry+0C,85 C0)
+alloc(newmem,32,cheat1_entry)
+label(cheat1_data)
+registersymbol(cheat1_data)
+
+newmem:
+  nop 4
+cheat1_data:
+  readmem(cheat1_entry+08,4)
+
+[DISABLE]
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>1</ID>
+          <Description>"_instance"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>cheat1_data</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>2</ID>
+          <Description>"_player1"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>cheat1_data</Address>
+          <Offsets>
+            <Offset>0</Offset>
+            <Offset>-10</Offset>
+          </Offsets>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>3</ID>
+              <Description>"curXP"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>+14</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>4</ID>
+              <Description>"curHP"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>+30</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>5</ID>
+              <Description>"curMP"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>+38</Address>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>6</ID>
+      <Description>"#2 生命值不减"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+usemono()
+//findmonomethod(cheat2_entry,Assembly-CSharp:PlayerController:doPlayerUnderAttack)
+//findmonomethod bug here
+findmonomethod(cheat2_entry,:PlayerController:doPlayerUnderAttack)
+assert(cheat2_entry,55)
+registersymbol(cheat2_entry)
+
+cheat2_entry:
+  DB C3
+
+
+[DISABLE]
+cheat2_entry:
+  DB 55
+
+unregistersymbol(*)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>7</ID>
+      <Description>"#3 无敌状态"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+usemono()
+findmonomethod(cheat3_entry,Assembly-CSharp:PlayerDebuffHandler:isInvincible)
+assert(cheat3_entry,55 8B EC 83 EC 08 83 EC 08)
+registersymbol(cheat3_entry)
+
+cheat3_entry:
+  xor eax,eax
+  inc eax
+  ret
+  ret
+  ret
+  ret
+  ret
+  ret
+
+[DISABLE]
+cheat3_entry:
+  DB 55
+  Db 8B EC
+  DB 83 EC 08
+  DB 83 EC 08
+
+unregistersymbol(*)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>10</ID>
+      <Description>"#4 无限子弹"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+usemono()
+//findmonomethod(cheat4_entry,Assembly-CSharp:PlayerController:getCurGunBulletNum)
+//findmonomethod bug here
+findmonomethod(cheat4_entry,:PlayerController:getCurGunBulletNum)
+assert(cheat4_entry+24,39 09 8B 40 74)
+registersymbol(cheat4_entry)
+label(returnhere)
+alloc(newmem,32,cheat4_entry)
+label(cheat4_code)
+
+newmem:
+  nop 4
+cheat4_code:
+  DB 39 09
+// 射击间隔
+//  mov [ecx+54],(float)0.0625
+  mov eax,[ecx+80]
+  mov [ecx+78],eax
+  mov eax,[ecx+7C]
+  mov [ecx+74],eax
+  jmp returnhere
+
+cheat4_entry+24:
+  jmp cheat4_code
+returnhere:
+
+
+[DISABLE]
+cheat4_entry+24:
+  DB 39 09
+  DB 8B 40 74
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>11</ID>
+      <Description>"#5 无限道具"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+usemono()
+findmonomethod(cheat5_entry,Assembly-CSharp:PlayerInputController:Update)
+assert(cheat5_entry+5D5,7A)
+assert(cheat5_entry+5D7,73)
+assert(cheat5_entry+61F,48 89 43 0C)
+assert(cheat5_entry+B9E,7A)
+assert(cheat5_entry+BA0,73)
+assert(cheat5_entry+BF2,49 89 48 0C)
+registersymbol(cheat5_entry)
+
+cheat5_entry+5D5:
+  DB EB
+
+cheat5_entry+5D7:
+  DB EB
+
+cheat5_entry+61F:
+  nop 4
+
+cheat5_entry+B9E:
+  DB EB
+
+cheat5_entry+BA0:
+  DB EB
+
+cheat5_entry+BF2:
+  nop 4
+
+
+[DISABLE]
+cheat5_entry+5D5:
+  DB 7A
+
+cheat5_entry+5D7:
+  DB 73
+
+cheat5_entry+61F:
+  DB 48
+  DB 89 43 0C
+
+cheat5_entry+B9E:
+  DB 7A
+
+cheat5_entry+BA0:
+  DB 73
+
+cheat5_entry+BF2:
+  DB 49
+  DB 89 48 0C
+
+unregistersymbol(*)
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>12</ID>
+      <Description>"#6 金钱不减且 8 倍获取"</Description>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$STRICT}
+[ENABLE]
+usemono()
+findmonomethod(cheat6_entry,Assembly-CSharp:DataHelper:addCoin)
+assert(cheat6_entry+06,8B 45 08 89 45 FC)
+registersymbol(cheat6_entry)
+label(returnhere)
+alloc(newmem,32,cheat6_entry)
+label(cheat6_code)
+
+newmem:
+  nop 4
+cheat6_code:
+  mov eax,[ebp+08]
+  pushfd
+  neg eax
+  cmovs eax,[ebp+08]
+  popfd
+  shl eax,03
+  mov [ebp+08],eax
+  mov [ebp-04],eax
+  jmp returnhere
+
+cheat6_entry+6:
+  jmp cheat6_code
+  nop
+returnhere:
+
+
+[DISABLE]
+cheat6_entry+06:
+  DB 8B 45 08
+  DB 89 45 FC
+
+dealloc(*)
+unregistersymbol(*)
+</AssemblerScript>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>
